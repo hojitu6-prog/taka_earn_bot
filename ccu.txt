@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taka Earn Bot - Mini App</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+        .gradient-card { background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); }
+        .glass-card { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); }
+    </style>
+</head>
+<body class="pb-20">
+
+    <div class="p-4 flex items-center justify-between bg-white shadow-sm">
+        <div class="flex items-center gap-2">
+            <div class="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold">MD</div>
+            <div>
+                <h1 class="font-bold text-gray-800">Taka Earn Bot ✓</h1>
+                <p class="text-xs text-gray-500">স্বাগতম, ইউজার!</p>
+            </div>
+        </div>
+        <button class="text-gray-600"><i class="fa-regular fa-bell text-xl"></i></button>
+    </div>
+
+    <div class="m-4 p-6 rounded-3xl gradient-card text-white shadow-lg relative overflow-hidden">
+        <p class="text-sm opacity-80">মোট ব্যালেন্স</p>
+        <h2 class="text-4xl font-bold mt-1">৳ <span id="balance">0.00</span></h2>
+        <div class="absolute right-[-20px] bottom-[-20px] opacity-10 text-9xl">
+            <i class="fa-solid fa-wallet"></i>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-2 gap-3 mx-4 mb-6">
+        <div class="bg-white p-4 rounded-2xl shadow-sm border border-gray-100 flex flex-col items-center">
+            <i class="fa-solid fa-bolt text-blue-500 mb-2"></i>
+            <p class="text-xs text-gray-500">মোট টাস্ক</p>
+            <p class="font-bold" id="total-tasks">0</p>
+        </div>
+        <div class="bg-white p-4 rounded-2xl shadow-sm border border-gray-100 flex flex-col items-center">
+            <i class="fa-solid fa-users text-purple-500 mb-2"></i>
+            <p class="text-xs text-gray-500">মোট রেফার</p>
+            <p class="font-bold" id="total-refers">0</p>
+        </div>
+    </div>
+
+    <div class="mx-4 p-5 bg-white rounded-3xl shadow-sm border border-gray-100 text-center">
+        <div class="bg-red-50 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3">
+            <i class="fa-solid fa-bullhorn text-red-500 text-xl"></i>
+        </div>
+        <h3 class="font-bold text-gray-800">বিজ্ঞাপন দেখুন</h3>
+        <p class="text-xs text-gray-500 mt-1">প্রতি বিজ্ঞাপন দেখে ২.০০ টাকা ইনকাম করুন</p>
+        <div class="mt-3 inline-block bg-green-100 text-green-700 px-4 py-1 rounded-full text-xs font-semibold">
+            🎁 রিওয়ার্ড: ৳ ২.০০ টাকা
+        </div>
+        <button onclick="watchAd()" class="w-full mt-4 bg-red-500 text-white py-3 rounded-xl font-bold active:scale-95 transition-transform">বিজ্ঞাপন দেখুন</button>
+    </div>
+
+    <div class="mx-4 mt-6">
+        <h4 class="font-bold text-gray-700 mb-3">নিয়মাবলী</h4>
+        <ul class="space-y-2">
+            <li class="flex items-center gap-2 text-sm text-gray-600 bg-blue-50 p-3 rounded-lg">
+                <i class="fa-solid fa-circle-info text-blue-500"></i> প্রতিটি রেফারের জন্য পাবেন ১৫ টাকা।
+            </li>
+            <li class="flex items-center gap-2 text-sm text-gray-600 bg-yellow-50 p-3 rounded-lg">
+                <i class="fa-solid fa-hand-holding-dollar text-yellow-600"></i> নূন্যতম ৩০০ টাকা হলে উত্তোলন করতে পারবেন।
+            </li>
+        </ul>
+    </div>
+
+    <div class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-100 flex justify-around p-3">
+        <div class="flex flex-col items-center text-blue-600">
+            <i class="fa-solid fa-house"></i>
+            <span class="text-[10px] mt-1 font-medium">হোম</span>
+        </div>
+        <div class="flex flex-col items-center text-gray-400" onclick="showRefer()">
+            <i class="fa-solid fa-user-plus"></i>
+            <span class="text-[10px] mt-1 font-medium">রেফার</span>
+        </div>
+        <div class="flex flex-col items-center text-gray-400" onclick="withdraw()">
+            <i class="fa-solid fa-wallet"></i>
+            <span class="text-[10px] mt-1 font-medium">ওয়ালেট</span>
+        </div>
+    </div>
+
+    <script>
+        let balance = 0.00;
+        let tasks = 0;
+
+        function watchAd() {
+            alert("বিজ্ঞাপন লোড হচ্ছে... (৫ সেকেন্ড অপেক্ষা করুন)");
+            setTimeout(() => {
+                balance += 2;
+                tasks += 1;
+                updateDisplay();
+                alert("অভিনন্দন! আপনি ২ টাকা পেয়েছেন।");
+            }, 5000);
+        }
+
+        function updateDisplay() {
+            document.getElementById('balance').innerText = balance.toFixed(2);
+            document.getElementById('total-tasks').innerText = tasks;
+        }
+
+        function withdraw() {
+            if(balance < 300) {
+                alert("দুঃখিত! টাকা তুলতে কমপক্ষে ৩০০ টাকা প্রয়োজন। আপনার বর্তমান ব্যালেন্স: ৳" + balance);
+            } else {
+                alert("উত্তোলন সফল! আপনার রিকোয়েস্টটি প্রসেসিংয়ে আছে।");
+            }
+        }
+
+        function showRefer() {
+            alert("রেফার লিঙ্ক কপি করুন এবং বন্ধুদের পাঠান। প্রতি রেফারে ১৫ টাকা!");
+        }
+    </script>
+</body>
+</html><!DOCTYPE html>
+
+<html>
+<head>
+  <meta http-equiv="CONTENT-TYPE" content="text/html; charset=UTF-8">
+  <title>Hello, World!</title>
+</head>
+<body>
+  <h1>
+    Hello, World!
+  </h1>
+</body>
+</html>
